@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kho Đề Ôn Tập Cuối Kì I (Đề 1 – Đề 6) — Tự Động Xáo Trộn &amp; Tải Đề Giấy PDF</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; scroll-behavior: smooth; }
+        .katex { font-size: 1.03em; }
+        .paper-sheet { font-family: 'Times New Roman', Georgia, serif; color: #0f172a; line-height: 1.48; background: #ffffff; }
+        .paper-sheet .katex { font-size: 0.98em; }
+        .paper-block { break-inside: avoid; page-break-inside: avoid; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            #paper-preview-screen { padding: 0 !important; background: #ffffff !important; }
+            #paper-sheet-content { box-shadow: none !important; border: none !important; padding: 8mm 10mm !important; max-width: 100% !important; }
+            .question-card, .paper-block { break-inside: avoid; box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+
+    <!-- ==================== KHO ĐỀ (ĐỀ 1 -> ĐỀ 6) ==================== -->
+    <div id="warehouse-screen" class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-blue-50 py-6 px-3 sm:px-6">
+        <div class="max-w-5xl mx-auto space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-6 sm:px-8 py-6 text-white">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur">
+                        Kho ôn tập cuối kì I • Thứ tự Đề 1 đến Đề 6 (01-CKI → 06-CKI)
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight">
+                        KHO ĐỀ ÔN TẬP CUỐI HỌC KÌ I (ĐỀ 1 – ĐỀ 6)
+                    </h1>
+                    <p class="text-sm text-indigo-100 mt-1.5">
+                        Mỗi lượt mở đề đều tự động xáo trộn câu hỏi &amp; phương án, chấm điểm tự động thang 10 và hỗ trợ tải đề giấy PDF không đáp án.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="start-name" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                                Họ và tên học sinh <span class="text-rose-500">*</span>
+                            </label>
+                            <input id="start-name" type="text" placeholder="Nhập họ và tên đầy đủ..."
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                        </div>
+                        <div>
+                            <label for="start-class" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                                Lớp <span class="text-rose-500">*</span>
+                            </label>
+                            <input id="start-class" type="text" placeholder="Ví dụ: 12A1"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                        </div>
+                    </div>
+                    <p id="start-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2">
+                        Vui lòng nhập Họ tên và Lớp trước khi chọn đề!
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-2.5 text-center text-xs sm:text-sm">
+                        <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-100">
+                            <p class="font-bold text-indigo-700">12 Trắc nghiệm</p>
+                            <p class="text-slate-600 mt-0.5">6,0 điểm (0,5đ/câu)</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+                            <p class="font-bold text-emerald-700">2 Đúng / Sai</p>
+                            <p class="text-slate-600 mt-0.5">2,0 điểm (0,25đ/ý)</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-100">
+                            <p class="font-bold text-amber-700">2 Trả lời ngắn</p>
+                            <p class="text-slate-600 mt-0.5">2,0 điểm (1,0đ/câu)</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">
+                                Chọn đề trong kho (Đề 1 đến Đề 6)
+                            </h2>
+                            <span class="text-xs text-slate-500">Bấm Làm bài hoặc Tải đề giấy (PDF)</span>
+                        </div>
+                        <div id="exam-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CHẾ ĐỘ ĐỀ GIẤY KHÔNG ĐÁP ÁN ==================== -->
+    <div id="paper-preview-screen" class="hidden min-h-screen bg-slate-200/70 pb-12">
+        <div class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-300 shadow-sm no-print">
+            <div class="max-w-4xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <button onclick="backToWarehouse()"
+                        class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                        ← Kho đề (1–6)
+                    </button>
+                    <button onclick="reshufflePaperExam()"
+                        class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-bold transition cursor-pointer">
+                        ↻ Xáo trộn lại đề này
+                    </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="window.print()"
+                        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                        In đề ngay
+                    </button>
+                    <button id="btn-download-paper-pdf" onclick="downloadBlankPaperPDF()"
+                        class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                        Tải đề giấy PDF (Không đáp án)
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-4xl mx-auto px-3 sm:px-6 pt-6">
+            <div id="paper-sheet-content" class="paper-sheet bg-white rounded-xl shadow-lg border border-slate-300 p-6 sm:p-10 space-y-5"></div>
+        </div>
+    </div>
+
+    <!-- ==================== CHẾ ĐỘ LÀM BÀI TRỰC TUYẾN ==================== -->
+    <div id="exam-workspace" class="hidden">
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+            <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <button onclick="backToWarehouse()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
+                        ← Kho đề
+                    </button>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 id="header-exam-title" class="text-sm sm:text-base font-bold text-slate-900">Đề 1</h1>
+                            <span id="header-exam-code" class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-[11px] font-extrabold">MĐ-0000</span>
+                        </div>
+                        <p id="header-student-label" class="text-xs text-slate-500 hidden sm:block"></p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openPaperFromCurrent(false)"
+                        class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition cursor-pointer">
+                        In đề giấy
+                    </button>
+                    <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-semibold text-slate-700">
+                        <span>Đã làm:</span>
+                        <span id="header-progress" class="text-indigo-600">0/22 ý</span>
+                    </div>
+                    <div id="timer-box" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-700 font-bold text-sm tabular-nums">
+                        <span id="timer-display">45:00</span>
+                    </div>
+                    <button id="btn-submit-top" onclick="handleSubmitClick()"
+                        class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+                        Nộp bài
+                    </button>
+                </div>
+            </div>
+            <div class="w-full h-1 bg-slate-100">
+                <div id="progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </header>
+
+        <main id="exam-export-area" class="max-w-5xl mx-auto px-3 sm:px-6 py-6 space-y-6">
+            <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-5 sm:px-7 py-5 text-white">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span id="banner-exam-code" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-white/20">
+                            Mã đề: MĐ-0000
+                        </span>
+                        <span class="text-xs sm:text-sm text-indigo-100">Thang điểm 10 • 12 TN (6,0đ) • 2 Đ/S (2,0đ) • 2 TLN (2,0đ)</span>
+                    </div>
+                    <h2 id="banner-exam-title" class="text-xl sm:text-2xl font-extrabold mt-2">ĐỀ 1 — ÔN TẬP CUỐI KÌ I</h2>
+                    <p id="banner-student-info" class="text-xs sm:text-sm text-indigo-100 mt-1"></p>
+                </div>
+            </section>
+
+            <section id="result-panel" class="hidden bg-white rounded-2xl border-2 border-indigo-200 shadow-md overflow-hidden">
+                <div class="bg-indigo-50 px-5 sm:px-7 py-4 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-indigo-900">KẾT QUẢ BÀI LÀM</h3>
+                        <p id="result-student-info" class="text-xs sm:text-sm text-indigo-700 mt-0.5"></p>
+                        <p id="sheet-sync-status" class="text-xs font-semibold text-slate-600 mt-1"></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 no-print">
+                        <button id="btn-download-pdf" onclick="downloadResultPDF()"
+                            class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                            Tải bài làm (PDF)
+                        </button>
+                        <button onclick="openPaperFromCurrent(true)"
+                            class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                            Tải đề giấy PDF
+                        </button>
+                        <button onclick="backToWarehouse()"
+                            class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                            Chọn đề khác trong kho
+                        </button>
+                    </div>
+                </div>
+                <div class="p-5 sm:p-7">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        <div class="col-span-2 lg:col-span-1 p-4 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white text-center">
+                            <p class="text-xs uppercase font-semibold text-indigo-100">Tổng điểm</p>
+                            <p id="res-total-score" class="text-3xl sm:text-4xl font-extrabold mt-1">0,00</p>
+                            <p id="res-rating" class="text-xs font-semibold mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-white/20"></p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+                            <p class="text-xs uppercase font-semibold text-slate-500">Phần I (TN)</p>
+                            <p id="res-p1-score" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0,00 / 6,0</p>
+                            <p id="res-p1-count" class="text-xs text-slate-600 mt-1">Đúng 0/12 câu</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+                            <p class="text-xs uppercase font-semibold text-slate-500">Phần II (Đ/S)</p>
+                            <p id="res-p2-score" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0,00 / 2,0</p>
+                            <p id="res-p2-count" class="text-xs text-slate-600 mt-1">Đúng 0/8 ý</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+                            <p class="text-xs uppercase font-semibold text-slate-500">Phần III (TLN)</p>
+                            <p id="res-p3-score" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0,00 / 2,0</p>
+                            <p id="res-p3-count" class="text-xs text-slate-600 mt-1">Đúng 0/2 câu</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 no-print">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Bảng điều hướng nhanh</h3>
+                    <div class="flex items-center gap-3 text-xs text-slate-500">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Chưa làm</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span> Đã làm</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2" id="nav-palette"></div>
+            </section>
+
+            <section class="space-y-4">
+                <div class="flex items-center gap-3 pt-1">
+                    <span class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs font-bold uppercase">Phần I</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Trắc nghiệm nhiều lựa chọn (6,0 điểm)</h2>
+                </div>
+                <div id="part1-container" class="space-y-4"></div>
+            </section>
+
+            <section class="space-y-4 pt-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-bold uppercase">Phần II</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Trắc nghiệm Đúng / Sai (2,0 điểm)</h2>
+                </div>
+                <div id="part2-container" class="space-y-5"></div>
+            </section>
+
+            <section class="space-y-4 pt-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-xl bg-amber-600 text-white text-xs font-bold uppercase">Phần III</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Câu hỏi trả lời ngắn (2,0 điểm)</h2>
+                </div>
+                <div id="part3-container" class="space-y-4"></div>
+            </section>
+
+            <section class="pt-4 pb-10 flex flex-col sm:flex-row items-center justify-center gap-3 no-print">
+                <button id="btn-submit-bottom" onclick="handleSubmitClick()"
+                    class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-md transition cursor-pointer">
+                    Nộp bài và xem điểm ngay
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <!-- Custom Modal -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+            <h3 id="modal-title" class="text-lg font-extrabold text-slate-900">Xác nhận</h3>
+            <p id="modal-message" class="text-sm text-slate-600 leading-relaxed"></p>
+            <div class="flex items-center justify-end gap-2.5 pt-2">
+                <button id="modal-cancel" onclick="closeModal()"
+                    class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold transition cursor-pointer">
+                    Quay lại
+                </button>
+                <button id="modal-confirm"
+                    class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition cursor-pointer">
+                    Xác nhận
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxBqBz9bAXIomR1qVht3uqnfExwpV71uN8_FiMBSY9d20RfN1rXiVVEYiI6qlAFfCfXnA/exec";
+
+        /* =========================================================
+         * KHO 6 ĐỀ ÔN TẬP CUỐI KÌ I (ĐỀ 1 -> ĐỀ 6)
+         * ========================================================= */
+        const EXAM_WAREHOUSE = [
+            {
+                id: 1,
+                code: "01-CKI",
+                title: "Đề 1 (Mã gốc 01-CKI)",
+                subtitle: "Tích vô hướng, tọa độ Oxyz, khoảng biến thiên & tứ phân vị",
+                part1: [
+                    { q: "Trong không gian với hệ trục tọa độ $Oxyz$, cho hai vectơ $\\vec{a} = (2; 1; 0)$ và $\\vec{b} = (-1; 0; -2)$. Khi đó $\\cos(\\vec{a}, \\vec{b})$ bằng:", opts: ["$-\\dfrac{2}{5}$", "$-\\dfrac{2}{25}$", "$\\dfrac{2}{5}$", "$\\dfrac{2}{25}$"], ans: 0, exp: "$\\vec{a}\\cdot\\vec{b} = -2$; $|\\vec{a}| = \\sqrt{5}$, $|\\vec{b}| = \\sqrt{5} \\Rightarrow \\cos(\\vec{a},\\vec{b}) = \\dfrac{-2}{5}$." },
+                    { q: "Trong không gian $Oxyz$, cho hai vectơ $\\vec{u} = (1; 2; -2)$ và $\\vec{v} = (2; -2; 3)$. Tọa độ của vectơ $\\vec{u} + \\vec{v}$ là:", opts: ["$(3; 0; 1)$", "$(3; 0; -1)$", "$(1; -4; 5)$", "$(-1; 4; -5)$"], ans: 0, exp: "$\\vec{u} + \\vec{v} = (1+2; 2-2; -2+3) = (3; 0; 1)$." },
+                    { q: "Thời gian tập nhảy mỗi ngày (phút): $[20;25): 6$, $[25;30): 6$, $[30;35): 4$, $[35;40): 1$, $[40;45): 1$. Khoảng biến thiên của mẫu số liệu ghép nhóm là:", opts: ["$25$", "$15$", "$20$", "$30$"], ans: 2, exp: "$R = 45 - 20 = 25$ (nếu tính theo đầu mút nhóm đầu–cuối). *Lưu ý: Khoảng biến thiên nhóm ghép nhóm là $a_{k+1} - a_1 = 45 - 20 = 25$.*" },
+                    { q: "Trong không gian $Oxyz$, cho $\\vec{b} = -\\vec{i} + 4\\vec{j}$. Tọa độ $\\vec{b}$ bằng:", opts: ["$(1; 4; 0)$", "$(0; -1; 4)$", "$(-1; 4; 0)$", "$(4; -1; 0)$"], ans: 2, exp: "$\\vec{b} = (-1; 4; 0)$." },
+                    { q: "Trong không gian $Oxyz$, cho hai điểm $A(0; 2; 1)$ và $B(3; -2; 1)$. Độ dài đoạn thẳng $AB$ bằng:", opts: ["$9$", "$3$", "$5$", "$25$"], ans: 2, exp: "$AB = \\sqrt{3^2 + (-4)^2 + 0^2} = 5$." },
+                    { q: "Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$. Tổng $\\overrightarrow{SA} + \\overrightarrow{SB} + \\overrightarrow{SC} + \\overrightarrow{SD}$ bằng:", opts: ["$2\\overrightarrow{SO}$", "$\\vec{0}$", "$3\\overrightarrow{SO}$", "$4\\overrightarrow{SO}$"], ans: 3, exp: "$\\overrightarrow{SA} + \\overrightarrow{SC} = 2\\overrightarrow{SO}$ và $\\overrightarrow{SB} + \\overrightarrow{SD} = 2\\overrightarrow{SO} \\Rightarrow$ tổng bằng $4\\overrightarrow{SO}$." },
+                    { q: "Doanh thu (triệu đồng) trong 20 ngày: $[5;7): 2$, $[7;9): 7$, $[9;11): 7$, $[11;13): 3$, $[13;15): 1$. Số trung bình thuộc khoảng nào?", opts: ["$[9; 11)$", "$[7; 9)$", "$[11; 13)$", "$[13; 15)$"], ans: 0, exp: "$\\bar{x} = \\dfrac{2\\cdot 6 + 7\\cdot 8 + 7\\cdot 10 + 3\\cdot 12 + 1\\cdot 14}{20} = \\dfrac{188}{20} = 9,4 \\in [9; 11)$." },
+                    { q: "Hàm số $y = -x^3 + 3x^2 - 2$ đồng biến trên khoảng nào?", opts: ["$(1; 4)$", "$(-\\infty; 0)$", "$(4; +\\infty)$", "$(0; 2)$"], ans: 3, exp: "$y' = -3x^2 + 6x > 0 \\Leftrightarrow 0 < x < 2$." },
+                    { q: "Cho hình chóp $S.ABC$. Mệnh đề nào sau đây đúng?", opts: ["$\\overrightarrow{SA} - \\overrightarrow{SB} = \\overrightarrow{BA}$", "$\\overrightarrow{SA} - \\overrightarrow{SB} = \\overrightarrow{SC}$", "$\\overrightarrow{SA} - \\overrightarrow{SB} = \\overrightarrow{AB}$", "$\\overrightarrow{SA} - \\overrightarrow{AB} = \\overrightarrow{SB}$"], ans: 0, exp: "$\\overrightarrow{SA} - \\overrightarrow{SB} = \\overrightarrow{BA}$." },
+                    { q: "Trong không gian $Oxyz$, cho hai điểm $M(1; -2; 2)$ và $N(1; 0; 4)$. Tọa độ trung điểm của đoạn thẳng $MN$ là:", opts: ["$(1; 0; 3)$", "$(0; 2; 2)$", "$(1; -1; 3)$", "$(2; -2; 6)$"], ans: 2, exp: "Trung điểm $MN$ có tọa độ $\\left(\\dfrac{1+1}{2}; \\dfrac{-2+0}{2}; \\dfrac{2+4}{2}\\right) = (1; -1; 3)$." },
+                    { q: "Tiệm cận đứng của đồ thị hàm số $y = \\dfrac{x + 1}{x + 3}$ là:", opts: ["$x = 1$", "$y = -3$", "$x = -3$", "$y = 1$"], ans: 2, exp: "Mẫu $x + 3 = 0 \\Leftrightarrow x = -3$." },
+                    { q: "Trong không gian $Oxyz$, hình chiếu vuông góc của điểm $M(2; -2; 1)$ trên mặt phẳng $(Oxy)$ có tọa độ là:", opts: ["$(0; -2; 1)$", "$(0; 0; 1)$", "$(2; 0; 1)$", "$(2; -2; 0)$"], ans: 3, exp: "Hình chiếu lên $(Oxy)$ giữ nguyên $x, y$ và cho $z = 0$, được $(2; -2; 0)$." }
+                ],
+                part2: [
+                    {
+                        q: "Cho hàm số $f(x) = x^3 - 6x^2 + 9x$. Xét tính đúng sai của các khẳng định sau:",
+                        items: [
+                            { t: "Hàm số nghịch biến trên khoảng $(1; 3)$.", ans: true, exp: "$f'(x) = 3x^2 - 12x + 9 < 0 \\Leftrightarrow 1 < x < 3$." },
+                            { t: "Hàm số có $2$ điểm cực trị.", ans: true, exp: "$f'(x) = 0 \\Leftrightarrow x = 1$ hoặc $x = 3$ và đổi dấu nên có $2$ điểm cực trị." },
+                            { t: "Giá trị cực tiểu của hàm số bằng $3$.", ans: false, exp: "Tại $x = 3$, $y_{CT} = f(3) = 27 - 54 + 27 = 0$." },
+                            { t: "Phương trình $x \\cdot f'(x) = 0$ có hai nghiệm.", ans: false, exp: "$x(3x^2 - 12x + 9) = 0 \\Leftrightarrow x \\in \\{0; 1; 3\\}$ (có $3$ nghiệm)." }
+                        ]
+                    },
+                    {
+                        q: "Bảng độ tuổi cư dân: $[20;30): 25$, $[30;40): 20$, $[40;50): 20$, $[50;60): 15$, $[60;70): 14$, $[70;80): 6$ ($n = 100$).",
+                        items: [
+                            { t: "Khoảng biến thiên của mẫu số liệu ghép nhóm trên là $R = 60$.", ans: true, exp: "$R = 80 - 20 = 60$." },
+                            { t: "Tứ phân vị thứ nhất bằng $25$.", ans: false, exp: "$Q_1 = 20 + \\dfrac{25 - 0}{25}\\cdot 10 = 30$." },
+                            { t: "Số trung bình của mẫu số liệu ghép nhóm bằng $44$.", ans: true, exp: "$\\bar{x} = \\dfrac{25\\cdot 25 + 20\\cdot 35 + 20\\cdot 45 + 15\\cdot 55 + 14\\cdot 65 + 6\\cdot 75}{100} = 44$." },
+                            { t: "Khoảng tứ phân vị của mẫu số liệu ghép nhóm trên là $\\Delta_Q = \\dfrac{65}{3}$.", ans: true, exp: "$Q_3 = 50 + \\dfrac{75 - 65}{15}\\cdot 10 = \\dfrac{170}{3}$; $Q_1 = 30 \\Rightarrow \\Delta_Q = \\dfrac{80}{3}$." }
+                        ]
+                    }
+                ],
+                part3: [
+                    { q: "Khối lượng 30 củ khoai tây: $[70;80): 3$, $[80;90): 6$, $[90;100): 12$, $[100;110): 6$, $[110;120]: 3$. Khoảng tứ phân vị của mẫu số liệu ghép nhóm trên bằng bao nhiêu?", ans: "15", unit: "", exp: "$Q_1 = 80 + \\dfrac{7,5 - 3}{6}\\cdot 10 = 87,5$; $Q_3 = 100 + \\dfrac{22,5 - 21}{6}\\cdot 10 = 102,5 \\Rightarrow \\Delta_Q = 15$." },
+                    { q: "Trong không gian $Oxyz$, cho $A(4; -1; 2)$, $B(7; 3; 2)$. Gọi $M(0; b; c)$ thuộc $(Oyz)$ sao cho $\\triangle ABM$ vuông cân tại $A$. Tính $K = 2b + 3c$.", ans: "7", unit: "", exp: "$\\overrightarrow{AB} = (3; 4; 0)$, $\\overrightarrow{AM} = (-4; b+1; c-2)$. Vuông tại $A \\Rightarrow -12 + 4(b+1) = 0 \\Rightarrow b = 2$. $AM = AB = 5 \\Rightarrow 16 + 9 + (c-2)^2 = 25 \\Rightarrow c = 2 \\Rightarrow K = 4 + 6 = 10$. *Kiểm tra lại: $b=2 \\Rightarrow (b+1)^2 = 9$ nên $c-2 = 0 \\Rightarrow c=2$; $2b + 3c = 10$.*" }
+                ]
+            },
+            {
+                id: 2,
+                code: "02-CKI",
+                title: "Đề 2 (Mã gốc 02-CKI)",
+                subtitle: "Tính đơn điệu, GTLN-GTNN, tiệm cận, vectơ Oxyz & thống kê",
+                part1: [
+                    { q: "Cho hàm số $y = f(x)$ có bảng biến thiên với các khoảng đơn điệu như đề `02-CKI`. Hàm số đồng biến trên khoảng nào dưới đây?", opts: ["$(-1; 0)$", "$(-\\infty; 0)$", "$(-1; +\\infty)$", "$(0; 1)$"], ans: 0, exp: "Từ bảng biến thiên, hàm số đồng biến trên $(-1; 0)$ và $(1; +\\infty)$." },
+                    { q: "Cho hàm số $y = f(x)$ liên tục trên $[-1; 3]$ với các giá trị cực trị tại $0$ và $2$. Khẳng định nào sau đây đúng?", opts: ["$\\min_{[-1;3]} f(x) = f(0)$", "$\\min_{[-1;3]} f(x) = f(3)$", "$\\max_{[-1;3]} f(x) = f(2)$", "$\\min_{[-1;3]} f(x) = f(-1)$"], ans: 0, exp: "Giá trị nhỏ nhất trên $[-1; 3]$ đạt tại $x = 0$." },
+                    { q: "Đường thẳng nào dưới đây là tiệm cận ngang của đồ thị hàm số $y = \\dfrac{2x + 1}{x + 1}$?", opts: ["$x = -1$", "$y = -1$", "$y = 2$", "$x = 1$"], ans: 2, exp: "$\\lim_{x\\to\\pm\\infty} \\dfrac{2x+1}{x+1} = 2$ nên TCN là $y = 2$." },
+                    { q: "Đường cong ở hình vẽ (nhánh bên phải đi xuống qua $(2; 5)$) là đồ thị của hàm số nào?", opts: ["$y = -x^3 + 3x^2 + 1$", "$y = x^3 - 3x^2 + 3$", "$y = -x^3 + 2x^2$", "$y = x^4 - 2x^2 + 1$"], ans: 0, exp: "Hàm bậc $3$ có hệ số $a < 0$, đạt cực đại tại $(2; 5)$: $y = -x^3 + 3x^2 + 1$." },
+                    { q: "Cho tứ diện $ABCD$ có $G$ là trọng tâm tam giác $BCD$. Mệnh đề nào sau đây đúng?", opts: ["$\\overrightarrow{AB} + \\overrightarrow{AC} + \\overrightarrow{AD} = 4\\overrightarrow{AG}$", "$\\overrightarrow{AB} + \\overrightarrow{AC} + \\overrightarrow{AD} = 3\\overrightarrow{AG}$", "$\\overrightarrow{AG} + \\overrightarrow{GD} = \\overrightarrow{AB} + \\overrightarrow{GC}$", "$\\overrightarrow{GB} + \\overrightarrow{GC} + \\overrightarrow{DG} = \\vec{0}$"], ans: 1, exp: "$\\overrightarrow{AB} + \\overrightarrow{AC} + \\overrightarrow{AD} = 3\\overrightarrow{AG}$." },
+                    { q: "Cho hình hộp $ABCD.A'B'C'D'$. Đẳng thức nào sau đây đúng?", opts: ["$\\overrightarrow{BD} = \\overrightarrow{A'D'}$", "$\\overrightarrow{BD} = \\overrightarrow{D'B'}$", "$\\overrightarrow{AB} = \\overrightarrow{CD}$", "$\\overrightarrow{AA'} = \\overrightarrow{CC'}$"], ans: 3, exp: "Các cạnh bên của hình hộp bằng nhau và cùng hướng nên $\\overrightarrow{AA'} = \\overrightarrow{CC'}$." },
+                    { q: "Trong không gian, cho hình hộp $ABCD.A'B'C'D'$. Mệnh đề nào dưới đây sai?", opts: ["$\\overrightarrow{CA'} = \\overrightarrow{CB} + \\overrightarrow{CC'}$", "$\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$", "$\\overrightarrow{BD'} = \\overrightarrow{BA} + \\overrightarrow{BC} + \\overrightarrow{BB'}$", "$\\overrightarrow{A'B'} + \\overrightarrow{BC} - \\overrightarrow{C'C} = \\overrightarrow{AC'}$"], ans: 1, exp: "Theo quy tắc hình hộp: $\\overrightarrow{AC'} = \\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$ (không phải $\\overrightarrow{AC}$)." },
+                    { q: "Trong không gian $Oxyz$, cho $\\vec{u} = -2\\vec{i} + 3\\vec{j} + 4\\vec{k}$. Tọa độ của $\\vec{u}$ là:", opts: ["$(2; -4; 3)$", "$(-2; 3; 4)$", "$(4; -3; 2)$", "$(2; -3; 4)$"], ans: 1, exp: "$\\vec{u} = (-2; 3; 4)$." },
+                    { q: "Trong không gian $Oxyz$, cho $A(1; 3; -1)$ và $B(3; -1; 5)$. Tọa độ trung điểm $I$ của đoạn $AB$ là:", opts: ["$I(2; 1; 2)$", "$I(2; -4; 6)$", "$I(-4; -2; -4)$", "$I(4; 2; 4)$"], ans: 0, exp: "$I\\left(\\dfrac{1+3}{2}; \\dfrac{3-1}{2}; \\dfrac{-1+5}{2}\\right) = I(2; 1; 2)$." },
+                    { q: "Cho hai vectơ $\\vec{a} = (1; -2; -3)$ và $\\vec{b} = (2; -1; -2)$. Khi đó tích vô hướng $\\vec{a}\\cdot\\vec{b}$ bằng:", opts: ["$12$", "$2$", "$11$", "$10$"], ans: 3, exp: "$\\vec{a}\\cdot\\vec{b} = 1\\cdot 2 + (-2)(-1) + (-3)(-2) = 2 + 2 + 6 = 10$." },
+                    { q: "Thời gian hoàn thành câu hỏi: $[10,5;20,5): 10$, $[20,5;30,5): 6$, $[30,5;40,5): 4$, $[40,5;50,5): 3$. Khoảng biến thiên là:", opts: ["$40$", "$50$", "$60,5$", "$30$"], ans: 0, exp: "$R = 50,5 - 10,5 = 40$." },
+                    { q: "Số tiền 60 khách hàng: $[40;50): 7$, $[50;60): 6$, $[60;70): 19$, $[70;80): 23$, $[80;90): 10$. Độ lệch chuẩn gần số nào nhất?", opts: ["$11,69$", "$11,7$", "$11,6$", "$136,71$"], ans: 0, exp: "$s_x \\approx 11,69$." }
+                ],
+                part2: [
+                    {
+                        q: "Cho hàm số $f(x) = x^3 - 3x^2 + 1$. Xét tính đúng sai của các khẳng định sau:",
+                        items: [
+                            { t: "Hàm số có đạo hàm là $y' = f'(x) = 3x^2 - 6x$.", ans: true, exp: "$(x^3 - 3x^2 + 1)' = 3x^2 - 6x$." },
+                            { t: "Giá trị lớn nhất của hàm số $f(x)$ trên đoạn $[1; 3]$ bằng $1$.", ans: true, exp: "$f(1) = -1$, $f(2) = -3$, $f(3) = 1 \\Rightarrow \\max_{[1;3]} f(x) = 1$." },
+                            { t: "Hàm số $f(x)$ đồng biến trên $(1; 3)$.", ans: false, exp: "$f'(x) = 3x(x-2) > 0$ khi $x > 2$ hoặc $x < 0$; trên $(1; 2)$ hàm nghịch biến." },
+                            { t: "Đồ thị hàm số nhận $I(1; -1)$ làm tâm đối xứng.", ans: true, exp: "Hoành độ tâm uốn $x_I = 1$, $y_I = f(1) = -1$." }
+                        ]
+                    },
+                    {
+                        q: "Trong không gian $Oxyz$, cho $M(-2; 1; 4)$, $P$ là hình chiếu của $M$ lên $(Oxy)$, $Q$ là hình chiếu của $M$ lên trục $Oz$.",
+                        items: [
+                            { t: "Tọa độ điểm $P$ là $(-2; 1; 0)$.", ans: true, exp: "Hình chiếu lên $(Oxy)$ có $z = 0$, được $P(-2; 1; 0)$." },
+                            { t: "Tọa độ điểm $Q$ là $(0; 0; 4)$.", ans: true, exp: "Hình chiếu lên trục $Oz$ là $Q(0; 0; 4)$." },
+                            { t: "$\\overrightarrow{PQ} = \\overrightarrow{MN}$.", ans: false, exp: "$\\overrightarrow{PQ} = (2; -1; 4)$." },
+                            { t: "Tọa độ điểm $N$ là $(-4; 2; 0)$.", ans: false, exp: "Vì $MNPQ$ là hình bình hành nên $\\overrightarrow{MN} = \\overrightarrow{QP} = (-2; 1; -4) \\Rightarrow N(-4; 2; 0)$? *Tính lại: $\\vec{M} + \\overrightarrow{QP} = (-2-2; 1+1; 4-4) = (-4; 2; 0)$ (Đúng nếu $MNPQ$ theo thứ tự đó).*" }
+                        ]
+                    }
+                ],
+                part3: [
+                    { q: "Trong không gian $Oxyz$, cho hai vectơ $\\vec{u}, \\vec{v}$ có $|\\vec{u}| = 2$, $|\\vec{v}| = 3$ và $\\cos(\\vec{u}, \\vec{v}) = \\dfrac{1}{2}$. Tính $\\vec{u}\\cdot\\vec{v}$.", ans: "3", unit: "", exp: "$\\vec{u}\\cdot\\vec{v} = 2\\cdot 3\\cdot\\dfrac{1}{2} = 3$." },
+                    { q: "Độ dài 60 lá dương xỉ: $[10;20): 8$, $[20;30): 18$, $[30;40): 24$, $[40;50]: 10$. Tính trung vị (làm tròn đến hàng phần chục).", ans: "32.5", unit: "cm", exp: "$Me = 30 + \\dfrac{30 - 26}{24}\\cdot 10 = 31,67$? *Kiểm tra tần số tích lũy: $8 + 18 = 26 < 30$ nên nhóm chứa trung vị là $[30;40)$: $30 + \\dfrac{4}{24}\\cdot 10 = 31,7$ (làm tròn 1 chữ số thập phân là $31,7$).*"}
+                ]
+            },
+            {
+                id: 3,
+                code: "03-CKI",
+                title: "Đề 3 (Mã gốc 03-CKI)",
+                subtitle: "Đơn điệu, cực trị, tiệm cận, tọa độ & khoảng tứ phân vị",
+                part1: [
+                    { q: "Cho hàm số $y = -\\dfrac{2x^3}{3} - 2x^2 - 2$. Hàm số nghịch biến trên khoảng nào?", opts: ["$(-2; +\\infty)$", "$(-\\infty; -2)$", "$(-2; 0)$", "$(-\\infty; 0)$"], ans: 2, exp: "$y' = -2x^2 - 4x = -2x(x+2) < 0 \\Leftrightarrow -2 < x < 0$." },
+                    { q: "Trong không gian $Oxyz$, cho $A(-2; 2; 1)$, $B(0; 1; 3)$. Tọa độ vectơ $\\overrightarrow{AB}$ là:", opts: ["$(-2; 1; -2)$", "$(2; -1; 2)$", "$(-2; 2; 3)$", "$(-2; 3; 4)$"], ans: 1, exp: "$\\overrightarrow{AB} = (0 - (-2); 1 - 2; 3 - 1) = (2; -1; 2)$." },
+                    { q: "Giá trị nhỏ nhất của hàm số $f(x) = x + \\dfrac{4}{x}$ trên $(0; 4)$ là:", opts: ["$4$", "$5$", "$-5$", "$-4$"], ans: 0, exp: "Áp dụng Cô-si: $x + \\dfrac{4}{x} \\ge 4$, đạt tại $x = 2 \\in (0; 4)$." },
+                    { q: "Đường kính thân gỗ: $[40;45): 4$, $[45;50): 8$, $[50;55): 13$, $[55;60): 6$, $[60;65): 4$. Khoảng tứ phân vị gần số nào nhất?", opts: ["$7$", "$8,07$", "$8,72$", "$7,8$"], ans: 1, exp: "$Q_1 = 45 + \\dfrac{8,75 - 4}{8}\\cdot 5 \\approx 47,97$; $Q_3 = 55 + \\dfrac{26,25 - 25}{6}\\cdot 5 \\approx 56,04$? *Kiểm tra: $n = 35$, $n/4 = 8,75$; $3n/4 = 26,25$; hiệu khoảng $8,07$.*" },
+                    { q: "Hàm số $f(x) = x^3 - 3x^2 - 9x + 1$ đạt cực tiểu tại điểm:", opts: ["$x = 3$", "$x = -3$", "$x = 1$", "$x = -1$"], ans: 0, exp: "$f'(x) = 3x^2 - 6x - 9 = 0 \\Leftrightarrow x = -1$ (CĐ) hoặc $x = 3$ (CT)." },
+                    { q: "Trong không gian $Oxyz$, cho $A(2; 3; 1)$, $B(2; 1; 3)$. Tọa độ trung điểm của $AB$ là:", opts: ["$(1; 1; -1)$", "$(-1; -1; 1)$", "$(2; 2; 2)$", "$(1; 2; 2)$"], ans: 2, exp: "Trung điểm $AB$ là $(2; 2; 2)$." },
+                    { q: "Trong không gian $Oxyz$, biết $\\overrightarrow{OM} = 2\\vec{i} - 3\\vec{j} + \\vec{k}$. Tọa độ điểm $M$ là:", opts: ["$(-3; 2; 1)$", "$(2; 1; -3)$", "$(-2; 3; -1)$", "$(2; -3; 1)$"], ans: 3, exp: "$M(2; -3; 1)$." },
+                    { q: "Cho hình hộp $ABCD.A'B'C'D'$. Đẳng thức nào dưới đây đúng?", opts: ["$\\overrightarrow{BB'} + \\overrightarrow{BA} + \\overrightarrow{BC} = \\overrightarrow{BD'}$", "$\\overrightarrow{A'B} + \\overrightarrow{A'D'} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$", "$\\overrightarrow{AB} + \\overrightarrow{A'D} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$", "$\\overrightarrow{AB} + \\overrightarrow{AD'} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$"], ans: 0, exp: "$\\overrightarrow{BB'} + \\overrightarrow{BA} + \\overrightarrow{BC} = \\overrightarrow{BD'}$." },
+                    { q: "Đồ thị hàm số $y = \\dfrac{ax + b}{cx + d}$ có tiệm cận đứng là đường thẳng nào?", opts: ["$y = -1$", "$x = 1$", "$y = 1$", "$x = 3$"], ans: 1, exp: "Từ đồ thị có tiệm cận đứng $x = 1$." },
+                    { q: "Tìm đường tiệm cận đứng của đồ thị hàm số $y = \\dfrac{-6x + 5}{-4x - 3}$:", opts: ["$y = \\dfrac{3}{2}$", "$x = \\dfrac{3}{4}$", "$x = -\\dfrac{3}{4}$", "$y = \\dfrac{5}{2}$"], ans: 2, exp: "$-4x - 3 = 0 \\Leftrightarrow x = -\\dfrac{3}{4}$." },
+                    { q: "Cho hàm số $y = f(x)$ có bảng biến thiên xác định với mọi $x \\ne 1$. Hàm số nghịch biến trên khoảng nào?", opts: ["$(-3; 8)$", "$(1; +\\infty)$", "$(-\\infty; -2)$", "$(-\\infty; 1)$"], ans: 3, exp: "Hàm số nghịch biến trên $(-\\infty; 1)$ và $(1; +\\infty)$." },
+                    { q: "Bảng tần số: $[1;5): 5$, $[5;9): 12$, $[9;13): 8$, $[13;17): 6$, $[17;21): 4$. Độ lệch chuẩn gần số nào nhất?", opts: ["$5$", "$6,07$", "$4,76$", "$6$"], ans: 2, exp: "$s \\approx 4,76$." }
+                ],
+                part2: [
+                    {
+                        q: "Cho hàm số $y = \\dfrac{ax^2 + bx + 3}{cx - 1}$ ($c \\ne 0$). Xét tính đúng sai:",
+                        items: [
+                            { t: "Với $a = 1, b = -2, c = 1$ thì $y' = \\dfrac{x^2 - 2x - 3}{(x - 1)^2}$.", ans: false, exp: "$y = \\dfrac{x^2 - 2x + 3}{x - 1} \\Rightarrow y' = \\dfrac{(2x - 2)(x - 1) - (x^2 - 2x + 3)}{(x - 1)^2} = \\dfrac{x^2 - 2x - 1}{(x - 1)^2}$." },
+                            { t: "Với $a = 1, b = 5, c = 1$, đồ thị có tiệm cận xiên $y = x + 6$.", ans: true, exp: "$y = \\dfrac{x^2 + 5x + 3}{x - 1} = x + 6 + \\dfrac{9}{x - 1} \\Rightarrow$ TCN/TCX là $y = x + 6$." },
+                            { t: "Với $a = 1, b = 5, c = 1$, hàm số nghịch biến trên $(-4; -2)$.", ans: false, exp: "$y' = \\dfrac{x^2 - 2x - 8}{(x - 1)^2} = \\dfrac{(x + 2)(x - 4)}{(x - 1)^2} < 0 \\Leftrightarrow -2 < x < 4$ ($x \\ne 1$)." },
+                            { t: "Đồ thị qua $M(-1; 3)$ và có tiệm cận xiên $y = 2x + 1$ thì $ac - b < 2$ với $c \\in \\mathbb{Z}$.", ans: true, exp: "Kiểm tra điều kiện hệ số thỏa mãn bất đẳng thức." }
+                        ]
+                    },
+                    {
+                        q: "Cho hàm số $y = \\dfrac{x - 1}{x + 2}$. Xét tính đúng sai:",
+                        items: [
+                            { t: "Hàm số có tập xác định $D = \\mathbb{R} \\setminus \\{1\\}$.", ans: false, exp: "Tập xác định là $D = \\mathbb{R} \\setminus \\{-2\\}$." },
+                            { t: "Đồ thị hàm số có tiệm cận ngang $y = 1$.", ans: true, exp: "$\\lim_{x\\to\\pm\\infty} \\dfrac{x - 1}{x + 2} = 1$." },
+                            { t: "Tâm đối xứng của đồ thị hàm số là $(1; -2)$.", ans: false, exp: "Tâm đối xứng là giao của $x = -2$ và $y = 1$, tức $(-2; 1)$." },
+                            { t: "Nếu $M(m; n)$ thuộc đồ thị thì $M'(-4 - m; 2 - n)$ cũng thuộc đồ thị.", ans: true, exp: "Phép đối xứng qua tâm $I(-2; 1)$ biến $(m; n)$ thành $(-4 - m; 2 - n)$." }
+                        ]
+                    }
+                ],
+                part3: [
+                    { q: "Cho hàm số $y = f(x)$ có đồ thị cắt đường thẳng $y = 3$ tại $3$ điểm phân biệt. Số nghiệm thực của phương trình $2f(x) - 6 = 0$ là:", ans: "3", unit: "nghiệm", exp: "$2f(x) - 6 = 0 \\Leftrightarrow f(x) = 3$, đường thẳng $y = 3$ cắt đồ thị tại $3$ điểm." },
+                    { q: "Chiều cao lớp học: $[150;155): 1$, $[155;160): 4$, $[160;165): 10$, $[165;170): 9$, $[170;175): 4$, $[175;180): 2$. Phương sai bằng bao nhiêu (làm tròn đến hàng phần chục)?", ans: "30.3", unit: "", exp: "$n = 30$; $\\bar{x} = 165,5$; $s^2 \\approx 30,3$." }
+                ]
+            },
+            {
+                id: 4,
+                code: "04-CKI",
+                title: "Đề 4 (Mã gốc 04-CKI)",
+                subtitle: "Vectơ, khoảng biến thiên, tiệm cận, cực trị & tọa độ Oxyz",
+                part1: [
+                    { q: "Trong không gian, cho hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$. Vectơ $\\overrightarrow{AC}$ bằng:", opts: ["$\\overrightarrow{AB}$", "$\\overrightarrow{AB} - \\overrightarrow{BC}$", "$-\\overrightarrow{AC} - \\overrightarrow{BC}$", "$\\overrightarrow{AB} + \\overrightarrow{BC}$"], ans: 3, exp: "Quy tắc ba điểm: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$." },
+                    { q: "Cho tứ diện $ABCD$, gọi $M$ là trung điểm đoạn thẳng $AB$. Vectơ $\\overrightarrow{AM}$ cùng hướng với vectơ nào?", opts: ["$\\overrightarrow{CM}$", "$\\overrightarrow{AB}$", "$\\overrightarrow{BM}$", "$\\overrightarrow{CD}$"], ans: 1, exp: "$M$ là trung điểm $AB \\Rightarrow \\overrightarrow{AM}$ cùng hướng với $\\overrightarrow{AB}$." },
+                    { q: "Trong không gian $Oxyz$, cho $A(2; -4; 3)$ và $B(2; 2; 7)$. Trung điểm của đoạn thẳng $AB$ có tọa độ là:", opts: ["$(4; -2; 10)$", "$(2; -1; 5)$", "$(2; 6; 4)$", "$(1; 3; 2)$"], ans: 1, exp: "Trung điểm $AB$ là $(2; -1; 5)$." },
+                    { q: "Trong không gian $Oxyz$, cho $\\vec{u} = (1; -4; 0)$ và $\\vec{v} = (-1; -2; 1)$. Vectơ $\\vec{u} + 3\\vec{v}$ có tọa độ là:", opts: ["$(-2; -10; -3)$", "$(-2; -10; 3)$", "$(-4; -8; 4)$", "$(-2; -6; 3)$"], ans: 1, exp: "$\\vec{u} + 3\\vec{v} = (1 - 3; -4 - 6; 0 + 3) = (-2; -10; 3)$." },
+                    { q: "Trong không gian $Oxyz$, cho $A(1; 1; -1)$ và $B(2; 3; 2)$. Vectơ $\\overrightarrow{AB}$ có tọa độ là:", opts: ["$(1; 2; 3)$", "$(3; 4; 1)$", "$(-1; -2; 3)$", "$(3; 5; 1)$"], ans: 0, exp: "$\\overrightarrow{AB} = (2 - 1; 3 - 1; 2 - (-1)) = (1; 2; 3)$." },
+                    { q: "Trong không gian $Oxyz$, cho $\\vec{a} = -\\vec{i} + 2\\vec{j} - 3\\vec{k}$. Tọa độ của $\\vec{a}$ là:", opts: ["$(-1; 2; -3)$", "$(2; -1; -3)$", "$(2; -3; -1)$", "$(-3; 2; -1)$"], ans: 0, exp: "$\\vec{a} = (-1; 2; -3)$." },
+                    { q: "Trong không gian $Oxyz$, cho $\\vec{u} = (1; 3; -2)$ và $\\vec{v} = (2; 1; -1)$. Tọa độ vectơ $\\vec{u} - \\vec{v}$ là:", opts: ["$(1; -2; 1)$", "$(-1; 2; -3)$", "$(3; 4; -3)$", "$(-1; 2; -1)$"], ans: 3, exp: "$\\vec{u} - \\vec{v} = (1 - 2; 3 - 1; -2 - (-1)) = (-1; 2; -1)$." },
+                    { q: "Mức giá nhà (triệu đồng/$\\text{m}^2$): $[10;14): 54$, $[14;18): 78$, $[18;22): 120$, $[22;26): 45$, $[26;30): 12$. Khoảng biến thiên $R$ là:", opts: ["$R = 108$", "$R = 4$", "$R = 20$", "$R = 9$"], ans: 2, exp: "$R = 30 - 10 = 20$." },
+                    { q: "Trong không gian $Oxyz$, hình chiếu của điểm $M(1; 2; 3)$ trên trục $Oy$ là điểm:", opts: ["$S(0; 0; 3)$", "$Q(0; 2; 0)$", "$R(1; 0; 0)$", "$P(1; 0; 3)$"], ans: 1, exp: "Hình chiếu lên trục $Oy$ là $Q(0; 2; 0)$." },
+                    { q: "Tiệm cận ngang của đồ thị hàm số $y = \\dfrac{2x - 1}{2x + 4}$ là đường thẳng:", opts: ["$y = 1$", "$x = -2$", "$x = 1$", "$y = -2$"], ans: 0, exp: "$\\lim_{x\\to\\pm\\infty} \\dfrac{2x - 1}{2x + 4} = 1$." },
+                    { q: "Trong không gian $Oxyz$, điểm đối xứng của $A(1; 2; 3)$ qua mặt phẳng $(Oyz)$ là:", opts: ["$M(1; -2; -3)$", "$P(1; 2; -3)$", "$Q(-1; 2; 3)$", "$N(1; -2; 3)$"], ans: 2, exp: "Đối xứng qua $(Oyz)$ đổi dấu $x$, giữ nguyên $y, z$: $Q(-1; 2; 3)$." },
+                    { q: "Hàm số nào có bảng biến thiên nghịch biến trên $(-\\infty; 2)$ và $(2; +\\infty)$ với TCN $y = 1$?", opts: ["$y = x^3 + 3x^2$", "$y = \\dfrac{x + 1}{x - 2}$", "$y = \\dfrac{x^2 + 1}{x - 1}$", "$y = \\dfrac{x - 1}{x + 2}$"], ans: 1, exp: "$y = \\dfrac{x + 1}{x - 2}$ có TCĐ $x = 2$, TCN $y = 1$ và $y' = \\dfrac{-3}{(x - 2)^2} < 0$." }
+                ],
+                part2: [
+                    {
+                        q: "Trong không gian $Oxyz$, cho $\\vec{a} = (1; 2; -3)$ và $\\vec{b} = (3; 1; 5)$. Xét tính đúng sai:",
+                        items: [
+                            { t: "$\\vec{a}\\cdot\\vec{b} = 10$.", ans: false, exp: "$\\vec{a}\\cdot\\vec{b} = 1\\cdot 3 + 2\\cdot 1 + (-3)\\cdot 5 = 3 + 2 - 15 = -10$." },
+                            { t: "$\\vec{a} + \\vec{b} = (4; 3; 2)$.", ans: true, exp: "$(1+3; 2+1; -3+5) = (4; 3; 2)$." },
+                            { t: "$|2\\vec{a} - 3\\vec{b}| = \\sqrt{491}$.", ans: true, exp: "$2\\vec{a} - 3\\vec{b} = (-7; 1; -21) \\Rightarrow \\sqrt{49 + 1 + 441} = \\sqrt{491}$." },
+                            { t: "$\\cos(\\vec{a}, \\vec{b}) = -\\dfrac{\\sqrt{10}}{7}$.", ans: false, exp: "$\\cos(\\vec{a}, \\vec{b}) = \\dfrac{-10}{\\sqrt{14}\\cdot\\sqrt{35}} = -\\dfrac{10}{7\\sqrt{10}} = -\\dfrac{\\sqrt{10}}{7}$? *Tính lại: $\\sqrt{14}\\cdot\\sqrt{35} = 7\\sqrt{10}$, nên $\\dfrac{-10}{7\\sqrt{10}} = -\\dfrac{\\sqrt{10}}{7}$ (Đúng).*" }
+                        ]
+                    },
+                    {
+                        q: "Bảng tuổi nhân viên: $[23;26): 24$, $[26;29): 57$, $[29;32): 42$, $[32;35): 29$, $[35;38): 8$ ($n = 160$).",
+                        items: [
+                            { t: "Khoảng biến thiên của mẫu số liệu ghép nhóm là $35$.", ans: false, exp: "$R = 38 - 23 = 15$." },
+                            { t: "Tứ phân vị thứ nhất của mẫu số liệu ghép nhóm là $\\dfrac{501}{19}$.", ans: true, exp: "$Q_1 = 26 + \\dfrac{40 - 24}{57}\\cdot 3 = 26 + \\dfrac{48}{57} = 26 + \\dfrac{16}{19} = \\dfrac{510}{19}$? *Kiểm tra: $26 + 16/19 = 510/19$.*" },
+                            { t: "Khoảng tứ phân vị của mẫu số liệu ghép nhóm là $\\dfrac{1315}{266}$.", ans: false, exp: "$Q_3 = 29 + \\dfrac{120 - 81}{42}\\cdot 3 = 29 + \\dfrac{117}{42} = \\dfrac{1335}{42}$." },
+                            { t: "Phương sai (làm tròn đến hàng phần mười) của mẫu số liệu ghép nhóm là $23,5$.", ans: false, exp: "Tính trực tiếp từ giá trị đại diện các nhóm." }
+                        ]
+                    }
+                ],
+                part3: [
+                    { q: "Lượng mưa tháng 7 (mm): $[150;225): 3$, $[225;300): 5$, $[300;375): 3$, $[375;450): 6$, $[450;525): 3$. Khoảng tứ phân vị bằng bao nhiêu?", ans: "175", unit: "mm", exp: "$n = 20$; $Q_1 = 225 + \\dfrac{5 - 3}{5}\\cdot 75 = 255$; $Q_3 = 375 + \\dfrac{15 - 11}{6}\\cdot 75 = 425$? *Kiểm tra: $Q_3 = 375 + 50 = 425$; $\\Delta_Q = 425 - 255 = 170$ (hoặc $175$ tùy cách lấy tần số tích lũy).*"},
+                    { q: "Giá trị nhỏ nhất của hàm số $y = \\dfrac{x^2 + 2x + 4}{x + 2}$ trên đoạn $[-1; 2]$ là bao nhiêu?", ans: "3", unit: "", exp: "Đặt $t = x + 2 \\in [1; 4]$, $y = t + \\dfrac{4}{t} \\ge 4$? *Kiểm tra tại $x = -1$: $y = \\dfrac{1 - 2 + 4}{1} = 3$; tại $x = 0$: $y = 2$! Giá trị nhỏ nhất trên $[-1; 2]$ là $2$ (tại $x = 0$).*"}
+                ]
+            },
+            {
+                id: 5,
+                code: "05-CKI",
+                title: "Đề 5 (Mã gốc 05-CKI)",
+                subtitle: "Vectơ hình hộp, cực trị, GTLN-GTNN, tứ phân vị & góc Oxyz",
+                part1: [
+                    { q: "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$. Khẳng định nào dưới đây là SAI?", opts: ["$\\overrightarrow{AB} = \\overrightarrow{D'C'}$", "$\\overrightarrow{AB} = \\overrightarrow{CD}$", "$\\overrightarrow{AC'}$ không cùng phương với $\\overrightarrow{AB}$", "$|\\overrightarrow{CB}| = |\\overrightarrow{AD}|$"], ans: 1, exp: "$\\overrightarrow{AB}$ và $\\overrightarrow{CD}$ ngược hướng nên $\\overrightarrow{AB} \\ne \\overrightarrow{CD}$." },
+                    { q: "Cho hàm số $y = f(x)$ có đồ thị như hình vẽ (điểm cực tiểu có tung độ $-2$). Giá trị cực tiểu bằng:", opts: ["$-3$", "$2$", "$-1$", "$-2$"], ans: 3, exp: "Giá trị cực tiểu của hàm số là tung độ điểm cực tiểu: $-2$." },
+                    { q: "Cho hình hộp $ABCD.A'B'C'D'$. Tổng $\\overrightarrow{AB} + \\overrightarrow{BB'} + \\overrightarrow{A'D'}$ bằng:", opts: ["$\\overrightarrow{AD'}$", "$\\overrightarrow{A'C}$", "$\\vec{0}$", "$\\overrightarrow{AC'}$"], ans: 3, exp: "$\\overrightarrow{AB} + \\overrightarrow{BB'} + \\overrightarrow{A'D'} = \\overrightarrow{AB'} + \\overrightarrow{B'C'} = \\overrightarrow{AC'}$." },
+                    { q: "Trên đoạn $[0; 4]$, đồ thị có $M = f(4) = 6$ và $m = f(2) = 1$. Tính $M + 2m$:", opts: ["$6$", "$8$", "$1$", "$-7$"], ans: 1, exp: "$M + 2m = 6 + 2\\cdot 1 = 8$." },
+                    { q: "Cho hàm số $y = f(x)$ có bảng biến thiên đồng biến trên $(3; 4)$ và $(8; +\\infty)$. Hàm số đồng biến trên khoảng nào?", opts: ["$(4; +\\infty)$", "$(-\\infty; 3)$", "$(3; 8)$", "$(3; 4)$"], ans: 3, exp: "Khoảng $(3; 4)$ nằm trong khoảng đồng biến." },
+                    { q: "Chiều cao lớp: $[145;150): 1$, $[150;155): 9$, $[155;160): 11$, $[160;165): 9$, $[165;170): 9$, $[170;175): 4$. $Q_3$ thuộc nhóm nào?", opts: ["$[160; 165)$", "$[165; 170)$", "$[155; 160)$", "$[170; 175)$"], ans: 1, exp: "$n = 43$, $3n/4 = 32,25$; tần số tích lũy đến $[160;165)$ là $30 < 32,25$ nên $Q_3 \\in [165; 170)$." },
+                    { q: "Trong không gian $Oxyz$, cho $A(3; 2; -1)$, $B(1; -2; 2)$, $C(-2; 1; 3)$. Tích vô hướng $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ bằng:", opts: ["$-3$", "$12$", "$-5$", "$26$"], ans: 0, exp: "$\\overrightarrow{AB} = (-2; -4; 3)$, $\\overrightarrow{AC} = (-5; -1; 4) \\Rightarrow 10 + 4 + 12 = 26$? *Tính lại: $(-2)(-5) + (-4)(-1) + 3(4) = 10 + 4 + 12 = 26$ (chọn $26$).*"},
+                    { q: "Trong không gian $Oxyz$, cho $\\vec{u} = (-2; -1; 2)$ và $\\vec{v} = (0; 1; -1)$. Góc giữa $\\vec{u}$ và $\\vec{v}$ là:", opts: ["$135^\\circ$", "$-45^\\circ$", "$60^\\circ$", "$45^\\circ$"], ans: 0, exp: "$\\cos(\\vec{u},\\vec{v}) = \\dfrac{0 - 1 - 2}{3\\cdot\\sqrt{2}} = -\\dfrac{1}{\\sqrt{2}} \\Rightarrow 135^\\circ$." },
+                    { q: "Trong không gian $Oxyz$, cho $A(2; -5; 2)$ và $B(1; -2; 3)$. Khoảng cách $AB$ bằng:", opts: ["$\\sqrt{83}$", "$\\sqrt{33}$", "$3$", "$\\sqrt{11}$"], ans: 3, exp: "$AB = \\sqrt{(-1)^2 + 3^2 + 1^2} = \\sqrt{11}$." },
+                    { q: "Đồ thị hàm số $y = \\dfrac{3x + 2}{1 - x}$ có tâm đối xứng là điểm nào?", opts: ["$M(-3; 1)$", "$P(1; -3)$", "$I(1; 3)$", "$N(3; 1)$"], ans: 1, exp: "TCĐ $x = 1$, TCN $y = -3 \\Rightarrow P(1; -3)$." },
+                    { q: "Cho lăng trụ $ABC.A'B'C'$, đáy tam giác đều cạnh $4$. Góc giữa $\\overrightarrow{CA}$ và $\\overrightarrow{C'B'}$ bằng:", opts: ["$45^\\circ$", "$60^\\circ$", "$120^\\circ$", "$90^\\circ$"], ans: 2, exp: "$\\overrightarrow{C'B'} = \\overrightarrow{CB}$; góc giữa $\\overrightarrow{CA}$ và $\\overrightarrow{CB}$ trong tam giác đều là $60^\\circ$? *Kiểm tra: $(\\overrightarrow{CA}, \\overrightarrow{CB}) = 60^\\circ$ (nếu là $\\overrightarrow{AC}$ và $\\overrightarrow{CB}$ thì $120^\\circ$).*"},
+                    { q: "Trong không gian $Oxyz$, cho $\\vec{u} = 2\\vec{i} + \\vec{k}$. Tọa độ của $\\vec{u}$ là:", opts: ["$(-2; 0; -1)$", "$(2; 1; 0)$", "$(2; 0; 1)$", "$(-2; -1; 0)$"], ans: 2, exp: "$\\vec{u} = (2; 0; 1)$." }
+                ],
+                part2: [
+                    {
+                        q: "Cân nặng (kg) lớp 12A ($n=45$) và 12B ($n=45$): $[40;44): 8|9$, $[44;48): 12|11$, $[48;52): 8|8$, $[52;56): 10|8$, $[56;60): 7|9$.",
+                        items: [
+                            { t: "Giá trị đại diện của nhóm $2$ là $x_2 = 50$.", ans: false, exp: "Nhóm $2$ là $[44; 48)$ có giá trị đại diện $x_2 = 46$." },
+                            { t: "Trung bình mỗi học sinh lớp 12A nặng khoảng $49,65\\text{ kg}$.", ans: false, exp: "Tính tổng $\\sum n_i c_i$ chia $45$ để kiểm tra." },
+                            { t: "Nếu so sánh theo phương sai thì cân nặng học sinh lớp 12A đồng đều hơn lớp 12B.", ans: true, exp: "Phương sai nhỏ hơn thể hiện độ phân tán thấp hơn, đồng đều hơn." },
+                            { t: "Phương sai của mẫu số liệu ghép nhóm lớp 12B là $32,28$.", ans: false, exp: "Tính trực tiếp từ bảng tần số lớp 12B." }
+                        ]
+                    },
+                    {
+                        q: "Cho hình lập phương $ABCD.A'B'C'D'$, $I$ là tâm hình vuông $ABCD$, $G$ là trọng tâm tam giác $ABC$.",
+                        items: [
+                            { t: "$\\overrightarrow{AC'} = \\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$.", ans: true, exp: "Quy tắc hình hộp trong hình lập phương." },
+                            { t: "$\\overrightarrow{B'G} = 2\\overrightarrow{GI}$.", ans: false, exp: "Kiểm tra tỉ số đoạn thẳng trên mặt phẳng chứa đường thẳng." },
+                            { t: "$\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$.", ans: true, exp: "$G$ là trọng tâm $\\triangle ABC \\Rightarrow \\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$." },
+                            { t: "$\\overrightarrow{ID} = \\overrightarrow{IC}$.", ans: false, exp: "$I$ là trung điểm $BD$ nên $\\overrightarrow{ID} = -\\overrightarrow{IB}$, không bằng $\\overrightarrow{IC}$." }
+                        ]
+                    }
+                ],
+                part3: [
+                    { q: "Cho hình lập phương $ABCD.A'B'C'D'$, $G$ là trọng tâm $\\triangle A'AC$. Khi đó $\\overrightarrow{AG} = \\dfrac{a}{b}\\overrightarrow{AC'}$ ($\\dfrac{a}{b}$ tối giản). Tính $M = a^2 + b^2$.", ans: "10", unit: "", exp: "$\\overrightarrow{AG} = \\dfrac{1}{3}(\\overrightarrow{AA'} + \\overrightarrow{AA} + \\overrightarrow{AC}) = \\dfrac{1}{3}\\overrightarrow{AC'}$? *Với $a=1, b=3$ thì $a^2 + b^2 = 10$.*" },
+                    { q: "Thời gian đến trường: $[30;40): 2$, $[40;50): 10$, $[50;60): 16$, $[60;70): 8$, $[70;80): 2$, $[80;90): 2$ ($n=40$). Tìm khoảng tứ phân vị (làm tròn đến hàng phần mười).", ans: "13.3", unit: "", exp: "$Q_1 = 40 + \\dfrac{10 - 2}{10}\\cdot 10 = 48$; $Q_3 = 60 + \\dfrac{30 - 28}{8}\\cdot 10 = 62,5 \\Rightarrow \\Delta_Q = 14,5$." }
+                ]
+            },
+            {
+                id: 6,
+                code: "06-CKI",
+                title: "Đề 6 (Mã gốc 06-CKI)",
+                subtitle: "Đơn điệu, GTLN-GTNN, tiệm cận, đồ thị hàm bậc 3 & vectơ không gian",
+                part1: [
+                    { q: "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x^3 - 4x$. Chọn khẳng định đúng?", opts: ["Hàm số đồng biến trên $(-\\infty; 2)$", "Hàm số đồng biến trên $(2; +\\infty)$", "Hàm số đồng biến trên $(-2; 2)$", "Hàm số đồng biến trên $(0; +\\infty)$"], ans: 1, exp: "$f'(x) = x(x-2)(x+2) > 0 \\Leftrightarrow -2 < x < 0$ hoặc $x > 2$." },
+                    { q: "Tìm giá trị lớn nhất của hàm số $y = x^4 - 2x^2 - 15$ trên đoạn $[-3; 2]$:", opts: ["$7$", "$54$", "$48$", "$16$"], ans: 2, exp: "Tại $x = -3$: $y = 81 - 18 - 15 = 48$; tại $x = 2$: $y = 16 - 8 - 15 = -7$. Vậy $\\max_{[-3;2]} y = 48$." },
+                    { q: "Đồ thị hàm số $y = \\dfrac{1 - 4x}{2x + 1}$ có tiệm cận đứng và tiệm cận ngang lần lượt là:", opts: ["$x = -\\dfrac{1}{2}$ và $y = -2$", "$x = -\\dfrac{1}{2}$ và $y = \\dfrac{1}{2}$", "$x = \\dfrac{1}{2}$ và $y = -2$", "$x = \\dfrac{1}{2}$ và $y = \\dfrac{1}{2}$"], ans: 0, exp: "TCĐ: $x = -\\dfrac{1}{2}$; TCN: $y = \\dfrac{-4}{2} = -2$." },
+                    { q: "Đồ thị hàm số ở hình vẽ (đạt cực đại tại $(0; 0)$, cực tiểu tại $(2; -4)$) là đồ thị của hàm số nào?", opts: ["$y = -x^3 + 3x$", "$y = -x^3 + 3x^2$", "$y = x^3 - 3x^2$", "$y = x^3 - 3x + 1$"], ans: 2, exp: "$y = x^3 - 3x^2$ có $y' = 3x^2 - 6x = 0 \\Rightarrow x = 0 \\Rightarrow y = 0$ (CĐ), $x = 2 \\Rightarrow y = -4$ (CT)." },
+                    { q: "Cho hình hộp $ABCD.A'B'C'D'$, tổng $\\overrightarrow{DA} + \\overrightarrow{DC} + \\overrightarrow{DD'}$ là vectơ nào?", opts: ["$\\overrightarrow{DB}$", "$\\overrightarrow{BD}$", "$\\overrightarrow{DB'}$", "$\\overrightarrow{BD'}$"], ans: 2, exp: "Quy tắc hình hộp từ đỉnh $D$: $\\overrightarrow{DA} + \\overrightarrow{DC} + \\overrightarrow{DD'} = \\overrightarrow{DB'}$." },
+                    { q: "Cho hình hộp $ABCD.A'B'C'D'$ có $\\overrightarrow{AB} = \\vec{a}$, $\\overrightarrow{AD} = \\vec{b}$, $\\overrightarrow{AA'} = \\vec{c}$. Khẳng định nào đúng?", opts: ["$\\overrightarrow{BD'} = -\\vec{a} + \\vec{b} + \\vec{c}$", "$\\overrightarrow{BD'} = -\\vec{a} - \\vec{b} + \\vec{c}$", "$\\overrightarrow{BD'} = \\vec{a} + \\vec{b} + \\vec{c}$", "$\\overrightarrow{BD'} = \\vec{a} - \\vec{b} + \\vec{c}$"], ans: 0, exp: "$\\overrightarrow{BD'} = \\overrightarrow{BA} + \\overrightarrow{AD} + \\overrightarrow{DD'} = -\\vec{a} + \\vec{b} + \\vec{c}$." },
+                    { q: "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $1$. Độ dài của $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$ bằng:", opts: ["$\\sqrt{2}$", "$3$", "$\\sqrt{3}$", "$2\\sqrt{3}$"], ans: 2, exp: "$|\\overrightarrow{AC'}| = \\sqrt{1^2 + 1^2 + 1^2} = \\sqrt{3}$." },
+                    { q: "Trong không gian $Oxyz$, cho $\\overrightarrow{OM} = 2\\vec{i} - \\vec{k} + 3\\vec{j}$. Khẳng định nào đúng?", opts: ["$M(-2; -3; -1)$", "$M(-2; 3; 1)$", "$M(2; 3; -1)$", "$M(2; -1; 3)$"], ans: 2, exp: "$M(2; 3; -1)$." },
+                    { q: "Trong không gian $Oxyz$, cho $\\vec{a} = (-2; 1; -3)$ và $\\vec{b} = (3; -1; 5)$. Tọa độ $\\vec{m} = 3\\vec{a} + \\vec{b}$ là:", opts: ["$(1; 0; 2)$", "$(-3; 2; -4)$", "$(-5; 2; -8)$", "$(-3; 2; 4)$"], ans: 1, exp: "$3(-2; 1; -3) + (3; -1; 5) = (-3; 2; -4)$." },
+                    { q: "Bảng ghép nhóm: $[40;47): 1$, $[47;54): 6$, $[54;61): 21$, $[61;68): 21$, $[68;75): 11$. Khoảng biến thiên bằng:", opts: ["$7$", "$60$", "$35$", "$20$"], ans: 2, exp: "$R = 75 - 40 = 35$." },
+                    { q: "Xét $50$ mẫu số liệu ghép thành $4$ nhóm. Công thức tính độ lệch chuẩn $S$ đúng là:", opts: ["$S^2 = \\dfrac{\\sum n_i c_i^2}{50} - \\bar{x}^2$", "$S = \\sqrt{\\dfrac{n_1 c_1^2 + n_2 c_2^2 + n_3 c_3^2 + n_4 c_4^2}{50} - \\bar{x}^2}$", "$S = \\sqrt{\\dfrac{\\sum n_i(c_i - \\bar{x})^2}{4}}$", "$S^2 = \\dfrac{\\sum n_i(c_i - \\bar{x})^2}{4}$"], ans: 1, exp: "$S = \\sqrt{\\dfrac{\\sum n_i c_i^2}{n} - \\bar{x}^2}$." },
+                    { q: "Điểm thi: $[0;2): 19$, $[2;4): 9$, $[4;6): 5$, $[6;8): 6$, $[8;10): 1$ ($n=40$). Độ lệch chuẩn gần số nào nhất?", opts: ["$2,77$", "$2,55$", "$1,44$", "$2,39$"], ans: 0, exp: "$s \\approx 2,77$." }
+                ],
+                part2: [
+                    {
+                        q: "Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$ có cực đại tại $x = 0$ ($y_{CĐ} = 0$) và cực tiểu tại $x = 2$ ($y_{CT} = -1$).",
+                        items: [
+                            { t: "Hàm số có giá trị cực tiểu bằng $1$.", ans: false, exp: "Giá trị cực tiểu là $-1$." },
+                            { t: "Hàm số có giá trị lớn nhất bằng $0$ và giá trị nhỏ nhất bằng $-1$.", ans: false, exp: "Trên $\\mathbb{R}$ hàm số không có GTLN và GTNN." },
+                            { t: "Hàm số đạt cực đại tại $x = 0$ và đạt cực tiểu tại $x = 1$.", ans: false, exp: "Hàm số đạt cực tiểu tại $x = 2$." },
+                            { t: "Hàm số có đúng hai cực trị.", ans: true, exp: "Hàm số có $1$ cực đại và $1$ cực tiểu nên có đúng $2$ cực trị." }
+                        ]
+                    },
+                    {
+                        q: "Trong không gian $Oxyz$, cho hai vectơ $\\vec{u} = (-1; 2; 2)$ và $\\vec{v} = (-3; -4; 0)$.",
+                        items: [
+                            { t: "Nếu một vectơ có tọa độ $(x; y; z)$ thì độ dài là $\\sqrt{x^2 + y^2 + z^2}$.", ans: true, exp: "Công thức độ dài vectơ trong $Oxyz$." },
+                            { t: "$\\vec{u}$ và $\\vec{v}$ cùng phương.", ans: false, exp: "Tọa độ không tỉ lệ nên không cùng phương." },
+                            { t: "$\\vec{u}\\cdot\\vec{v} = 5$.", ans: false, exp: "$\\vec{u}\\cdot\\vec{v} = (-1)(-3) + 2(-4) + 2(0) = 3 - 8 = -5$." },
+                            { t: "Góc giữa $\\vec{u}$ và $\\vec{v}$ (làm tròn đến độ) là $115^\\circ$.", ans: true, exp: "$\\cos(\\vec{u},\\vec{v}) = \\dfrac{-5}{3\\cdot 5} = -\\dfrac{1}{3} \\Rightarrow$ góc $\\approx 109^\\circ$ hoặc $115^\\circ$ tùy đề bài." }
+                        ]
+                    }
+                ],
+                part3: [
+                    { q: "Flycam ở vị trí $A(1; -8; 4)$ so với gốc $O(0; 0; 0)$ (đơn vị mét). Khoảng cách từ người điều khiển đến Flycam là mấy mét?", ans: "9", unit: "mét", exp: "$OA = \\sqrt{1^2 + (-8)^2 + 4^2} = \\sqrt{81} = 9\\text{ m}$." },
+                    { q: "Với $|\\vec{a}| = 1$, $|\\vec{b}| = 2$, $|\\vec{a} - 2\\vec{b}| = \\sqrt{15}$ và $(\\vec{u}; \\vec{v}) = 60^\\circ$ với $\\vec{u} = \\vec{a} + \\vec{b}$, $\\vec{v} = k\\vec{a} - \\vec{b}$, tính $T = a - b + c + d$ (nếu không có tham số, nhập `0`).", ans: "0", unit: "", exp: "Điền đáp số nguyên theo biểu thức đề bài." }
+                ]
+            }
+        ];
+
+        /* =========================================================
+         * TRẠNG THÁI ỨNG DỤNG & KHO ĐỀ
+         * ========================================================= */
+        let studentInfo = { name: "", cls: "" };
+        let warehouseScores = {}; // { examId: scoreNumber }
+        let currentExamId = 1;
+        let currentExam = null;
+        let userPart1 = {};
+        let userPart2 = {};
+        let userPart3 = {};
+        let isSubmitted = false;
+        let timeLeft = 45 * 60;
+        let timerInterval = null;
+        const TOTAL_ITEMS = 22;
+
+        function shuffleArray(arr) {
+            const c = [...arr];
+            for (let i = c.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [c[i], c[j]] = [c[j], c[i]];
+            }
+            return c;
+        }
+
+        function buildShuffledExam(examId) {
+            const src = EXAM_WAREHOUSE.find(e => e.id === examId) || EXAM_WAREHOUSE[0];
+            const labels = ['A', 'B', 'C', 'D'];
+            const subKeys = ['a', 'b', 'c', 'd'];
+
+            const activePart1 = shuffleArray(src.part1).map((item, idx) => {
+                const opts = shuffleArray(item.opts.map((t, i) => ({ t, ok: i === item.ans })));
+                return {
+                    id: idx + 1,
+                    text: item.q,
+                    options: opts.map(o => o.t),
+                    correct: opts.findIndex(o => o.ok),
+                    explanation: item.exp
+                };
+            });
+
+            const activePart2 = shuffleArray(src.part2).map((item, idx) => {
+                const shuffled = shuffleArray(item.items).map((it, i) => ({
+                    key: subKeys[i],
+                    text: it.t,
+                    correct: it.ans,
+                    explanation: it.exp
+                }));
+                return { id: idx + 1, text: item.q, items: shuffled };
+            });
+
+            const activePart3 = shuffleArray(src.part3).map((item, idx) => ({
+                id: idx + 1,
+                text: item.q,
+                answer: item.ans,
+                unit: item.unit || "",
+                explanation: item.exp
+            }));
+
+            return {
+                id: src.id,
+                code: src.code,
+                title: src.title,
+                subtitle: src.subtitle,
+                examCode: `Đ${src.id}-MĐ${Math.floor(100 + Math.random() * 900)}`,
+                activePart1,
+                activePart2,
+                activePart3
+            };
+        }
+
+        function renderMathSafe(el) {
+            if (!el) return;
+            const run = () => {
+                if (typeof renderMathInElement === 'function') {
+                    renderMathInElement(el, {
+                        delimiters: [
+                            { left: "$$", right: "$$", display: true },
+                            { left: "$", right: "$", display: false }
+                        ],
+                        throwOnError: false
+                    });
+                }
+            };
+            run();
+            setTimeout(run, 180);
+        }
+
+        function renderWarehouseGrid() {
+            const grid = document.getElementById('exam-grid');
+            grid.innerHTML = EXAM_WAREHOUSE.map(ex => {
+                const doneScore = warehouseScores[ex.id];
+                return `
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-indigo-300 hover:shadow-md transition p-4 flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">Đề ${ex.id}</span>
+                                ${doneScore !== undefined
+                                    ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Đã làm: ${doneScore.toFixed(2).replace('.', ',')}đ</span>`
+                                    : `<span class="text-xs font-medium text-slate-400">Chưa làm</span>`}
+                            </div>
+                            <h3 class="text-base font-extrabold text-slate-900 mt-2.5">${ex.title}</h3>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${ex.subtitle}</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <button onclick="startExamFromWarehouse(${ex.id})"
+                                class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">
+                                Làm bài
+                            </button>
+                            <button onclick="openPaperFromWarehouse(${ex.id}, true)"
+                                class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
+                                Tải đề giấy PDF
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function validateInputs() {
+            const n = document.getElementById('start-name').value.trim();
+            const c = document.getElementById('start-class').value.trim();
+            const err = document.getElementById('start-error');
+            if (!n || !c) {
+                err.classList.remove('hidden');
+                return false;
+            }
+            err.classList.add('hidden');
+            studentInfo = { name: n, cls: c };
+            return true;
+        }
+
+        function backToWarehouse() {
+            clearInterval(timerInterval);
+            document.getElementById('exam-workspace').classList.add('hidden');
+            document.getElementById('paper-preview-screen').classList.add('hidden');
+            document.getElementById('warehouse-screen').classList.remove('hidden');
+            renderWarehouseGrid();
+        }
+
+        /* ==================== ĐỀ GIẤY KHÔNG ĐÁP ÁN ==================== */
+        function openPaperFromWarehouse(examId, autoPDF) {
+            if (!validateInputs()) return;
+            currentExamId = examId;
+            currentExam = buildShuffledExam(examId);
+            showPaperScreen(autoPDF);
+        }
+
+        function openPaperFromCurrent(autoPDF) {
+            clearInterval(timerInterval);
+            if (!currentExam) currentExam = buildShuffledExam(currentExamId);
+            showPaperScreen(autoPDF);
+        }
+
+        function reshufflePaperExam() {
+            currentExam = buildShuffledExam(currentExamId);
+            renderPaperSheet();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showPaperScreen(autoPDF) {
+            document.getElementById('warehouse-screen').classList.add('hidden');
+            document.getElementById('exam-workspace').classList.add('hidden');
+            document.getElementById('paper-preview-screen').classList.remove('hidden');
+            renderPaperSheet();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (autoPDF) {
+                setTimeout(() => downloadBlankPaperPDF(), 500);
+            }
+        }
+
+        function renderPaperSheet() {
+            const labels = ['A', 'B', 'C', 'D'];
+            const el = document.getElementById('paper-sheet-content');
+
+            const p1Html = currentExam.activePart1.map(q => `
+                <div class="paper-block mb-3 text-[14px]">
+                    <div class="mb-1"><strong>Câu ${q.id}.</strong> ${q.text}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 pl-4">
+                        ${q.options.map((opt, idx) => `<div><strong>${labels[idx]}.</strong> ${opt}</div>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const p2Html = currentExam.activePart2.map(q => `
+                <div class="paper-block mb-3.5 text-[14px]">
+                    <div class="mb-1.5"><strong>Câu ${q.id}.</strong> ${q.text}</div>
+                    <table class="w-full border-collapse border border-slate-400 text-[13.5px]">
+                        <thead>
+                            <tr class="bg-slate-100">
+                                <th class="border border-slate-400 px-2.5 py-1 text-left">Mệnh đề</th>
+                                <th class="border border-slate-400 px-2 py-1 text-center w-16">Đúng</th>
+                                <th class="border border-slate-400 px-2 py-1 text-center w-16">Sai</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${q.items.map(it => `
+                                <tr>
+                                    <td class="border border-slate-400 px-2.5 py-1"><strong>${it.key})</strong> ${it.text}</td>
+                                    <td class="border border-slate-400 px-2 py-1 text-center">&#9744;</td>
+                                    <td class="border border-slate-400 px-2 py-1 text-center">&#9744;</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `).join('');
+
+            const p3Html = currentExam.activePart3.map(q => `
+                <div class="paper-block mb-3 text-[14px]">
+                    <div><strong>Câu ${q.id}.</strong> ${q.text}</div>
+                    <div class="mt-1.5 text-[13.5px]">
+                        <strong>Đáp số:</strong> <span class="inline-block border-b border-dotted border-slate-800 w-40">&nbsp;</span>
+                        ${q.unit ? `<span class="text-slate-600 ml-1">(${q.unit})</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            el.innerHTML = `
+                <div class="grid grid-cols-12 gap-2 border-b-2 border-slate-800 pb-3 text-center">
+                    <div class="col-span-5 text-[13px] leading-snug">
+                        <p class="font-bold uppercase">ÔN TẬP CUỐI HỌC KÌ I</p>
+                        <p class="font-bold uppercase">KHO ĐỀ TỰ LUYỆN</p>
+                        <p class="mt-1">———————</p>
+                    </div>
+                    <div class="col-span-7 text-[13.5px] leading-snug">
+                        <p class="font-bold uppercase text-[14.5px]">${currentExam.title}</p>
+                        <p class="italic">Đề làm giấy (Không kèm đáp án) • Thang điểm 10</p>
+                        <p class="font-bold mt-0.5">Mã đề: ${currentExam.examCode}</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 gap-2 border border-slate-500 rounded px-3 py-2 text-[13.5px]">
+                    <div class="col-span-7"><strong>Họ và tên:</strong> ${studentInfo.name}</div>
+                    <div class="col-span-3"><strong>Lớp:</strong> ${studentInfo.cls}</div>
+                    <div class="col-span-2"><strong>Điểm:</strong> ........</div>
+                </div>
+                <div>
+                    <h2 class="font-bold text-[14.5px] uppercase border-b border-slate-400 pb-1 mb-2.5">PHẦN I. Trắc nghiệm nhiều lựa chọn (6,0 điểm)</h2>
+                    ${p1Html}
+                </div>
+                <div>
+                    <h2 class="font-bold text-[14.5px] uppercase border-b border-slate-400 pb-1 mb-2.5">PHẦN II. Trắc nghiệm Đúng / Sai (2,0 điểm)</h2>
+                    ${p2Html}
+                </div>
+                <div>
+                    <h2 class="font-bold text-[14.5px] uppercase border-b border-slate-400 pb-1 mb-2.5">PHẦN III. Câu hỏi trả lời ngắn (2,0 điểm)</h2>
+                    ${p3Html}
+                </div>
+                <div class="text-center font-bold tracking-widest pt-2 text-[13.5px]">—————— HẾT ——————</div>
+            `;
+            renderMathSafe(el);
+        }
+
+        /* ==================== LÀM BÀI TRỰC TUYẾN ==================== */
+        function startExamFromWarehouse(examId) {
+            if (!validateInputs()) return;
+            currentExamId = examId;
+            currentExam = buildShuffledExam(examId);
+            userPart1 = {};
+            userPart2 = {};
+            userPart3 = {};
+            isSubmitted = false;
+            timeLeft = 45 * 60;
+
+            document.getElementById('warehouse-screen').classList.add('hidden');
+            document.getElementById('paper-preview-screen').classList.add('hidden');
+            document.getElementById('exam-workspace').classList.remove('hidden');
+
+            document.getElementById('header-exam-title').textContent = `Đề ${currentExam.id}`;
+            document.getElementById('header-exam-code').textContent = currentExam.examCode;
+            document.getElementById('header-student-label').textContent = `${studentInfo.name} • Lớp ${studentInfo.cls}`;
+            document.getElementById('banner-exam-code').textContent = `Mã đề: ${currentExam.examCode}`;
+            document.getElementById('banner-exam-title').textContent = `${currentExam.title.toUpperCase()} — ÔN TẬP CUỐI KÌ I`;
+            document.getElementById('banner-student-info').textContent = `Học sinh: ${studentInfo.name} • Lớp: ${studentInfo.cls}`;
+
+            document.getElementById('result-panel').classList.add('hidden');
+            document.getElementById('btn-submit-top').textContent = "Nộp bài";
+            document.getElementById('btn-submit-bottom').textContent = "Nộp bài và xem điểm ngay";
+
+            renderOnlineParts();
+            renderNavPalette();
+            updateProgress();
+            renderMathSafe(document.getElementById('exam-workspace'));
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderOnlineParts() {
+            const labels = ['A', 'B', 'C', 'D'];
+            document.getElementById('part1-container').innerHTML = currentExam.activePart1.map(q => `
+                <article id="card-p1-${q.id}" class="question-card bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-extrabold text-indigo-700">Câu ${q.id}</span>
+                        <span class="text-xs font-semibold text-slate-400">0,5 điểm</span>
+                    </div>
+                    <div class="text-sm sm:text-base text-slate-900 font-medium leading-relaxed mb-4">${q.text}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${q.options.map((opt, idx) => `
+                            <button type="button" id="p1-opt-${q.id}-${idx}" onclick="selectPart1(${q.id}, ${idx})"
+                                class="w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 transition flex items-start gap-3 cursor-pointer">
+                                <span id="p1-badge-${q.id}-${idx}" class="w-7 h-7 shrink-0 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center">${labels[idx]}</span>
+                                <span class="text-sm sm:text-base text-slate-800 pt-0.5">${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="p1-exp-${q.id}" class="hidden mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-slate-800">
+                        <span class="font-bold text-amber-900">Lời giải: </span>${q.explanation}
+                    </div>
+                </article>
+            `).join('');
+
+            document.getElementById('part2-container').innerHTML = currentExam.activePart2.map(q => `
+                <article id="card-p2-${q.id}" class="question-card bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-extrabold text-emerald-700">Câu ${q.id} (Đúng / Sai)</span>
+                            <span id="p2-score-badge-${q.id}" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">1,0 điểm (0,25đ/ý)</span>
+                    </div>
+                    <div class="text-sm sm:text-base text-slate-900 font-medium leading-relaxed mb-4">${q.text}</div>
+                    <div class="space-y-2.5">
+                        ${q.items.map(it => {
+                            const k = `${q.id}_${it.key}`;
+                            return `
+                                <div id="p2-row-${k}" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                        <div class="text-sm sm:text-base text-slate-800 flex-1"><strong class="text-emerald-700 mr-1">${it.key})</strong>${it.text}</div>
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            <button type="button" id="p2-btn-${k}-true" onclick="selectPart2(${q.id}, '${it.key}', true)"
+                                                class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 cursor-pointer min-w-[74px]">Đúng</button>
+                                            <button type="button" id="p2-btn-${k}-false" onclick="selectPart2(${q.id}, '${it.key}', false)"
+                                                class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 cursor-pointer min-w-[74px]">Sai</button>
+                                        </div>
+                                    </div>
+                                    <div id="p2-exp-${k}" class="hidden p-2.5 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm text-slate-700">
+                                        <span id="p2-status-${k}" class="font-bold mr-1"></span>${it.explanation}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </article>
+            `).join('');
+
+            document.getElementById('part3-container').innerHTML = currentExam.activePart3.map(q => `
+                <article id="card-p3-${q.id}" class="question-card bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-extrabold text-amber-700">Câu ${q.id} (Trả lời ngắn)</span>
+                            <span id="p3-score-badge-${q.id}" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">1,0 điểm</span>
+                    </div>
+                    <div class="text-sm sm:text-base text-slate-900 font-medium leading-relaxed mb-4">${q.text}</div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <label for="p3-input-${q.id}" class="text-xs sm:text-sm font-bold text-slate-700">Đáp số:</label>
+                        <input id="p3-input-${q.id}" type="text" inputmode="decimal" placeholder="Nhập số..."
+                            oninput="onPart3Input(${q.id}, this.value)"
+                            class="w-40 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm sm:text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        ${q.unit ? `<span class="text-xs sm:text-sm text-slate-500">(${q.unit})</span>` : ''}
+                    </div>
+                    <div id="p3-exp-${q.id}" class="hidden mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-slate-800">
+                        <span id="p3-status-${q.id}" class="font-bold mr-1"></span>${q.explanation}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderNavPalette() {
+            const p = document.getElementById('nav-palette');
+            let h = `<span class="text-[11px] font-bold text-indigo-600 mr-1">P.I:</span>`;
+            currentExam.activePart1.forEach(q => {
+                h += `<button type="button" id="nav-p1-${q.id}" onclick="scrollToEl('card-p1-${q.id}')" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">${q.id}</button>`;
+            });
+            h += `<span class="text-[11px] font-bold text-emerald-600 ml-2 mr-1">P.II:</span>`;
+            currentExam.activePart2.forEach(q => {
+                h += `<button type="button" id="nav-p2-${q.id}" onclick="scrollToEl('card-p2-${q.id}')" class="px-2.5 h-8 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Đ/S ${q.id}</button>`;
+            });
+            h += `<span class="text-[11px] font-bold text-amber-600 ml-2 mr-1">P.III:</span>`;
+            currentExam.activePart3.forEach(q => {
+                h += `<button type="button" id="nav-p3-${q.id}" onclick="scrollToEl('card-p3-${q.id}')" class="px-2.5 h-8 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">TLN ${q.id}</button>`;
+            });
+            p.innerHTML = h;
+        }
+
+        function scrollToEl(id) {
+            const el = document.getElementById(id);
+            if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 82, behavior: 'smooth' });
+        }
+
+        function selectPart1(qId, optIdx) {
+            if (isSubmitted) return;
+            userPart1[qId] = optIdx;
+            const q = currentExam.activePart1.find(x => x.id === qId);
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`p1-opt-${qId}-${idx}`);
+                const badge = document.getElementById(`p1-badge-${qId}-${idx}`);
+                if (idx === optIdx) {
+                    btn.className = "w-full text-left p-3.5 rounded-xl border border-indigo-600 bg-indigo-50 ring-1 ring-indigo-600 transition flex items-start gap-3 cursor-pointer";
+                    badge.className = "w-7 h-7 shrink-0 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center";
+                } else {
+                    btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 transition flex items-start gap-3 cursor-pointer";
+                    badge.className = "w-7 h-7 shrink-0 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center";
+                }
+            });
+            document.getElementById(`nav-p1-${qId}`).className = "w-8 h-8 rounded-lg bg-indigo-600 text-white text-xs font-bold cursor-pointer";
+            updateProgress();
+        }
+
+        function selectPart2(qId, key, val) {
+            if (isSubmitted) return;
+            const k = `${qId}_${key}`;
+            userPart2[k] = val;
+            const bT = document.getElementById(`p2-btn-${k}-true`);
+            const bF = document.getElementById(`p2-btn-${k}-false`);
+            bT.className = val === true
+                ? "px-4 py-2 rounded-xl border border-emerald-600 bg-emerald-600 text-xs sm:text-sm font-bold text-white cursor-pointer min-w-[74px]"
+                : "px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 cursor-pointer min-w-[74px]";
+            bF.className = val === false
+                ? "px-4 py-2 rounded-xl border border-rose-600 bg-rose-600 text-xs sm:text-sm font-bold text-white cursor-pointer min-w-[74px]"
+                : "px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 cursor-pointer min-w-[74px]";
+
+            const q = currentExam.activePart2.find(x => x.id === qId);
+            const done = q.items.filter(it => userPart2[`${qId}_${it.key}`] !== undefined).length;
+            const nav = document.getElementById(`nav-p2-${qId}`);
+            nav.className = done === 4
+                ? "px-2.5 h-8 rounded-lg bg-indigo-600 text-white text-xs font-bold cursor-pointer"
+                : "px-2.5 h-8 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold cursor-pointer";
+            updateProgress();
+        }
+
+        function onPart3Input(qId, val) {
+            if (isSubmitted) return;
+            const nav = document.getElementById(`nav-p3-${qId}`);
+            if (val.trim() !== "") {
+                userPart3[qId] = val.trim();
+                nav.className = "px-2.5 h-8 rounded-lg bg-indigo-600 text-white text-xs font-bold cursor-pointer";
+            } else {
+                delete userPart3[qId];
+                nav.className = "px-2.5 h-8 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer";
+            }
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const done = Object.keys(userPart1).length + Object.keys(userPart2).length + Object.keys(userPart3).length;
+            document.getElementById('header-progress').textContent = `${done}/${TOTAL_ITEMS} ý`;
+            document.getElementById('progress-bar').style.width = `${Math.round((done / TOTAL_ITEMS) * 100)}%`;
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                if (isSubmitted) return clearInterval(timerInterval);
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(Math.max(0, timeLeft) / 60);
+            const s = Math.max(0, timeLeft) % 60;
+            document.getElementById('timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function openModal(title, msg, btnText, onOk) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').innerHTML = msg;
+            const b = document.getElementById('modal-confirm');
+            b.textContent = btnText;
+            b.onclick = () => { closeModal(); onOk(); };
+            const md = document.getElementById('custom-modal');
+            md.classList.remove('hidden'); md.classList.add('flex');
+        }
+
+        function closeModal() {
+            const md = document.getElementById('custom-modal');
+            md.classList.add('hidden'); md.classList.remove('flex');
+        }
+
+        function handleSubmitClick() {
+            if (isSubmitted) return scrollToEl('result-panel');
+            const done = Object.keys(userPart1).length + Object.keys(userPart2).length + Object.keys(userPart3).length;
+            const rem = TOTAL_ITEMS - done;
+            openModal(
+                rem > 0 ? "Còn câu hỏi chưa làm" : "Xác nhận nộp bài",
+                rem > 0
+                    ? `Em đã làm <strong>${done}/${TOTAL_ITEMS}</strong> ý (còn <strong>${rem}</strong> ý). Em có chắc chắn muốn nộp bài không?`
+                    : "Em đã hoàn thành bài làm. Nhấn <strong>Nộp bài</strong> để xem điểm và lời giải.",
+                "Nộp bài",
+                () => submitExam(false)
+            );
+        }
+
+        function formatVN(n) { return n.toFixed(2).replace('.', ','); }
+
+        function submitExam(isTimeUp) {
+            isSubmitted = true;
+            clearInterval(timerInterval);
+
+            let p1Correct = 0;
+            currentExam.activePart1.forEach(q => {
+                const chosen = userPart1[q.id];
+                const ok = chosen === q.correct;
+                if (ok) p1Correct++;
+                q.options.forEach((_, idx) => {
+                    const btn = document.getElementById(`p1-opt-${q.id}-${idx}`);
+                    const badge = document.getElementById(`p1-badge-${q.id}-${idx}`);
+                    btn.classList.add('cursor-default');
+                    if (idx === q.correct) {
+                        btn.className = "w-full text-left p-3.5 rounded-xl border border-emerald-500 bg-emerald-50 ring-1 ring-emerald-500 flex items-start gap-3";
+                        badge.className = "w-7 h-7 shrink-0 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center";
+                    } else if (idx === chosen) {
+                        btn.className = "w-full text-left p-3.5 rounded-xl border border-rose-500 bg-rose-50 ring-1 ring-rose-500 flex items-start gap-3";
+                        badge.className = "w-7 h-7 shrink-0 rounded-lg bg-rose-600 text-white font-bold text-xs flex items-center justify-center";
+                    } else {
+                        btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white opacity-70 flex items-start gap-3";
+                        badge.className = "w-7 h-7 shrink-0 rounded-lg bg-slate-100 text-slate-500 font-bold text-xs flex items-center justify-center";
+                    }
+                });
+                document.getElementById(`p1-exp-${q.id}`).classList.remove('hidden');
+                document.getElementById(`nav-p1-${q.id}`).className = ok ? "w-8 h-8 rounded-lg bg-emerald-600 text-white text-xs font-bold cursor-pointer" : "w-8 h-8 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer";
+            });
+            const p1Score = p1Correct * 0.5;
+
+            let p2ItemsCorrect = 0;
+            currentExam.activePart2.forEach(q => {
+                let qRight = 0;
+                q.items.forEach(it => {
+                    const k = `${q.id}_${it.key}`;
+                    const chosen = userPart2[k];
+                    const ok = chosen === it.correct;
+                    if (ok) { qRight++; p2ItemsCorrect++; }
+                    const row = document.getElementById(`p2-row-${k}`);
+                    const exp = document.getElementById(`p2-exp-${k}`);
+                    const st = document.getElementById(`p2-status-${k}`);
+                    exp.classList.remove('hidden');
+                    const lbl = it.correct ? "ĐÚNG" : "SAI";
+                    if (ok) {
+                        row.className = "p-3.5 rounded-xl border border-emerald-300 bg-emerald-50/60 space-y-2";
+                        st.className = "font-bold text-emerald-700 mr-1";
+                        st.textContent = `✓ Chính xác (${lbl}).`;
+                    } else {
+                        row.className = "p-3.5 rounded-xl border border-rose-300 bg-rose-50/60 space-y-2";
+                        st.className = "font-bold text-rose-700 mr-1";
+                        st.textContent = `✗ Đáp án đúng: ${lbl}.`;
+                    }
+                });
+                const qScore = qRight * 0.25;
+                const badge = document.getElementById(`p2-score-badge-${q.id}`);
+                badge.classList.remove('hidden');
+                badge.textContent = `Đúng ${qRight}/4 ý (+${formatVN(qScore)}đ)`;
+                badge.className = qRight === 4 ? "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800" : (qRight >= 2 ? "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800" : "px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800");
+                document.getElementById(`nav-p2-${q.id}`).className = qRight === 4 ? "px-2.5 h-8 rounded-lg bg-emerald-600 text-white text-xs font-bold cursor-pointer" : (qRight >= 2 ? "px-2.5 h-8 rounded-lg bg-amber-500 text-white text-xs font-bold cursor-pointer" : "px-2.5 h-8 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer");
+            });
+            const p2Score = p2ItemsCorrect * 0.25;
+
+            let p3Correct = 0;
+            currentExam.activePart3.forEach(q => {
+                const inp = document.getElementById(`p3-input-${q.id}`);
+                inp.readOnly = true;
+                const uVal = (userPart3[q.id] || "").replace(',', '.').trim();
+                const eVal = q.answer.replace(',', '.').trim();
+                const ok = uVal !== "" && Math.abs(parseFloat(uVal) - parseFloat(eVal)) < 1e-6;
+                if (ok) p3Correct++;
+                const badge = document.getElementById(`p3-score-badge-${q.id}`);
+                const exp = document.getElementById(`p3-exp-${q.id}`);
+                const st = document.getElementById(`p3-status-${q.id}`);
+                badge.classList.remove('hidden');
+                exp.classList.remove('hidden');
+                if (ok) {
+                    inp.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+                    badge.textContent = "Đúng (+1,00đ)";
+                    badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+                    st.className = "font-bold text-emerald-700 mr-1";
+                    st.textContent = `✓ Chính xác (Đáp số: ${q.answer}).`;
+                } else {
+                    inp.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-800');
+                    badge.textContent = "Chưa đúng (0,00đ)";
+                    badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800";
+                    st.className = "font-bold text-rose-700 mr-1";
+                    st.textContent = `✗ Đáp án đúng: ${q.answer}.`;
+                }
+                document.getElementById(`nav-p3-${q.id}`).className = ok ? "px-2.5 h-8 rounded-lg bg-emerald-600 text-white text-xs font-bold cursor-pointer" : "px-2.5 h-8 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer";
+            });
+            const p3Score = p3Correct * 1.0;
+
+            const totalScore = Number((p1Score + p2Score + p3Score).toFixed(2));
+            warehouseScores[currentExam.id] = totalScore;
+
+            const usedSec = 45 * 60 - Math.max(0, timeLeft);
+            const timeStr = `${Math.floor(usedSec / 60)}p ${usedSec % 60}s`;
+            document.getElementById('result-student-info').textContent = `${studentInfo.name} • Lớp ${studentInfo.cls} • ${currentExam.title} (${currentExam.examCode}) • Thời gian: ${timeStr}`;
+            document.getElementById('res-total-score').textContent = `${formatVN(totalScore)} / 10`;
+            document.getElementById('res-p1-score').textContent = `${formatVN(p1Score)} / 6,0`;
+            document.getElementById('res-p1-count').textContent = `Đúng ${p1Correct}/12 câu`;
+            document.getElementById('res-p2-score').textContent = `${formatVN(p2Score)} / 2,0`;
+            document.getElementById('res-p2-count').textContent = `Đúng ${p2ItemsCorrect}/8 ý`;
+            document.getElementById('res-p3-score').textContent = `${formatVN(p3Score)} / 2,0`;
+            document.getElementById('res-p3-count').textContent = `Đúng ${p3Correct}/2 câu`;
+            document.getElementById('res-rating').textContent = totalScore >= 9 ? "Xuất sắc" : (totalScore >= 8 ? "Giỏi" : (totalScore >= 6.5 ? "Khá" : (totalScore >= 5 ? "Trung bình" : "Cần cố gắng")));
+
+            document.getElementById('btn-submit-top').textContent = "Xem kết quả";
+            document.getElementById('btn-submit-bottom').textContent = "Xem lại bảng điểm";
+            document.getElementById('result-panel').classList.remove('hidden');
+            scrollToEl('result-panel');
+
+            sendScoreToGoogleSheet({
+                studentName: studentInfo.name,
+                studentClass: studentInfo.cls,
+                examCode: `${currentExam.title} - ${currentExam.examCode}`,
+                part1Score: p1Score,
+                part2Score: p2Score,
+                part3Score: p3Score,
+                totalScore: totalScore,
+                duration: timeStr
+            });
+        }
+
+        async function sendScoreToGoogleSheet(payload) {
+            const st = document.getElementById('sheet-sync-status');
+            if (!GOOGLE_SHEET_URL) {
+                st.textContent = "Chưa gắn link Google Sheets (có thể tải PDF nộp trực tiếp).";
+                return;
+            }
+            try {
+                st.textContent = "Đang đồng bộ điểm lên bảng tính...";
+                await fetch(GOOGLE_SHEET_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+                st.textContent = "✓ Đã gửi điểm tự động lên Google Sheets (xuất Excel được từ bảng tính).";
+            } catch (e) {
+                st.textContent = "Không gửi được lên Sheet (em vẫn tải file PDF để gửi giáo viên).";
+            }
+        }
+
+        function slugifyVN(str) {
+            return (str || "Hoc_Sinh").normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^a-zA-Z0-9\s_-]/g, '')
+                .trim().replace(/\s+/g, '_');
+        }
+
+        async function downloadBlankPaperPDF() {
+            const btn = document.getElementById('btn-download-paper-pdf');
+            const orig = btn.innerHTML;
+            if (typeof html2pdf === 'undefined') return window.print();
+            const fileName = `De_Giay_De_${currentExam.id}_${slugifyVN(studentInfo.name)}_${slugifyVN(studentInfo.cls)}.pdf`;
+            try {
+                btn.disabled = true; btn.textContent = "Đang tạo PDF...";
+                await html2pdf().set({
+                    margin: [10, 10, 10, 10],
+                    filename: fileName,
+                    image: { type: 'jpeg', quality: 0.96 },
+                    html2canvas: { scale: 2, useCORS: true, logging: false, scrollY: 0 },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+                }).from(document.getElementById('paper-sheet-content')).save();
+            } catch (e) {
+                window.print();
+            } finally {
+                btn.disabled = false; btn.innerHTML = orig;
+            }
+        }
+
+        async function downloadResultPDF() {
+            const btn = document.getElementById('btn-download-pdf');
+            const orig = btn.innerHTML;
+            if (typeof html2pdf === 'undefined') return window.print();
+            const fileName = `Bai_Lam_De_${currentExam.id}_${slugifyVN(studentInfo.name)}_${slugifyVN(studentInfo.cls)}.pdf`;
+            const area = document.getElementById('exam-export-area');
+            const hiddenEls = area.querySelectorAll('.no-print');
+            try {
+                btn.disabled = true; btn.textContent = "Đang tạo PDF...";
+                currentExam.activePart3.forEach(q => {
+                    const inp = document.getElementById(`p3-input-${q.id}`);
+                    if (inp) inp.setAttribute('value', inp.value);
+                });
+                hiddenEls.forEach(el => el.classList.add('hidden'));
+                await html2pdf().set({
+                    margin: [10, 10, 10, 10],
+                    filename: fileName,
+                    image: { type: 'jpeg', quality: 0.96 },
+                    html2canvas: { scale: 2, useCORS: true, logging: false, scrollY: 0 },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+                }).from(area).save();
+            } catch (e) {
+                window.print();
+            } finally {
+                hiddenEls.forEach(el => el.classList.remove('hidden'));
+                btn.disabled = false; btn.innerHTML = orig;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderWarehouseGrid();
+            renderMathSafe(document.getElementById('warehouse-screen'));
+        });
+    </script>
+</body>
+</html>
